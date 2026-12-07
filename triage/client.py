@@ -19,7 +19,6 @@ class Triage:
         reply = self.client.messages.create(
             model=self.model,
             max_tokens=20,
-            temperature=1.0,
             system=f"Answer with one of these labels only: {', '.join(LABELS)}.",
             messages=[{"role": "user", "content": ticket}],
         )
